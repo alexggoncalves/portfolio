@@ -1,0 +1,83 @@
+[
+    {
+        "id": "blonde",
+        "title": "Blonde",
+        "artist": "Frank Ocean",
+        "year": "2016",
+        "coverSrc": "https://cloud.alexgg.com/albums/blonde.webp",
+        "track": "Nights",
+        "trackSrc": ""
+    },
+    {
+        "id": "tears",
+        "title": "It'll End in Tears",
+        "artist": "This Mortal Coil",
+        "year": "1984",
+        "coverSrc": "https://cloud.alexgg.com/albums/itll_end_in_tears.webp",
+        "track": "",
+        "trackSrc": ""
+    },
+    {
+        "id": "home",
+        "title": "When I Get Home",
+        "artist": "Solange",
+        "year": "2019",
+        "coverSrc": "https://cloud.alexgg.com/albums/when_i_get_home.webp",
+        "track": "Almeda",
+        "trackSrc": ""
+    },
+    {
+        "id": "colour",
+        "title": "In Colour",
+        "artist": "Jamie xx",
+        "year": "2015",
+        "coverSrc": "https://cloud.alexgg.com/albums/in_colour.webp",
+        "track": "",
+        "trackSrc": ""
+    },
+    {
+        "id": "orange",
+        "title": "Channel Orange",
+        "artist": "Frank Ocean",
+        "year": "2012",
+        "coverSrc": "https://cloud.alexgg.com/albums/channel_orange.webp",
+        "track": "Pyramids",
+        "trackSrc": ""
+    },
+    {
+        "id": "promise",
+        "title": "Promise",
+        "artist": "Sade",
+        "year": "1985",
+        "coverSrc": "https://cloud.alexgg.com/albums/promise.webp",
+        "track": "",
+        "trackSrc": ""
+    },
+    {
+        "id": "mundo",
+        "title": "Con Todo El Mundo",
+        "artist": "Khruangbin",
+        "year": "2018",
+        "coverSrc": "https://cloud.alexgg.com/albums/con_todo_el_mundo.webp",
+        "track": "",
+        "trackSrc": ""
+    },
+    {
+        "id": "querer",
+        "title": "El Mal Querer",
+        "artist": "Rosalía",
+        "year": "2018",
+        "coverSrc": "https://cloud.alexgg.com/albums/el_mal_querer.webp",
+        "track": "",
+        "trackSrc": ""
+    },
+    {
+        "id": "ooz",
+        "title": "The Ooz",
+        "artist": "King Krule",
+        "year": "2017",
+        "coverSrc": "https://cloud.alexgg.com/albums/the_ooz.webp",
+        "track": "",
+        "trackSrc": ""
+    }
+]

@@ -1,5 +1,5 @@
 import AboutMe from "./AboutMe";
-import Hero from "./Hero";
+import Hero from "./hero/Hero";
 import "./Homepage.scss";
 import SelectedProjects from "./SelectedProjects";
 

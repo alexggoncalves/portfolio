@@ -24,29 +24,52 @@
 
 .hero__window-stack {
     display: grid;
+    flex: 1;
+    min-width: 0;
 }
 
 .hero__window-slot {
     grid-area: 1 / 1;
-    display: grid;
+    min-width: 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+
+    // let pointer events reach the canvas bellow
     pointer-events: none;
 
-    .hero__window {
-        opacity: 0;
-        transition: opacity 0.4s ease;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.4s ease,
+        visibility 0s linear 0.4s;
+
+    // Place component on the right when it has no siblings
+    > :only-child {
+        margin-left: auto;
     }
-}
 
-.hero__window-slot--active {
-    pointer-events: auto;
+    // Turn pointer events on for interactive elements
+    > .hero__window,
+    > .photo-controls,
+    > .back-button {
+        pointer-events: auto;
+    }
 
-    .hero__window {
+    &--active {
         opacity: 1;
+        visibility: visible;
+        transition:
+            opacity 0.4s ease,
+            visibility 0s;
     }
 }
 
 .hero__window {
-    margin-top: 10px;
+    max-width: none;
+    margin-top: 0;
     max-width: 400px;
 
     .at-icon svg {
@@ -70,7 +93,22 @@
     }
 }
 
-.hero__scroll-cue {
+.music-window {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; // button lines up with the window's right edge
+    gap: 10px;
+
+    pointer-events: none;
+
+    > .hero__window {
+        pointer-events: auto;
+        margin-top: 0; // the gap handles spacing now
+    }
+}
+
+// Scroll cue
+.scroll-cue {
     position: absolute;
     bottom: calc(var(--main-padding) / 2);
     padding: 8px 12px 6px 12px;
@@ -99,18 +137,41 @@
         user-select: none;
         text-transform: uppercase;
     }
+
+    &.hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
 }
 
-.hero__scroll-cue--hidden {
-    opacity: 0;
-    pointer-events: none;
+// Drag cue
+.drag-cue {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+
+    display: flex;
+    flex-direction: column;
+
+    opacity: 1;
+
+    transition: opacity 1s ease;
+
+    &.hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
 }
 
+// View controls
 .scene-control-buttons {
     display: flex;
     gap: 10px;
     z-index: 0;
     pointer-events: none;
+
+    transition: opacity 1s ease;
 
     .button--glass {
         width: 50px;
@@ -123,24 +184,107 @@
             height: auto;
         }
     }
+}
 
-    .back-button {
-        margin-left: auto;
-        width: auto;
-        text-transform: uppercase;
+#hero .return-button {
+    margin-left: auto;
+    width: auto;
+    text-transform: uppercase;
 
-        pointer-events: auto;
+    pointer-events: auto;
 
-        svg {
-            width: 16px;
-            height: auto;
-        }
+    svg {
+        width: 16px;
+        height: auto;
     }
 }
 
-.photo-controls {
+// ======
+// MUSIC
+// ======
+.album-selector {
+    flex: 1;
+    min-width: 0;
+
     display: flex;
-    gap: 0.5rem;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 20px;
+
+    pointer-events: none;
+}
+
+.selected-album-stack {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    width: fit-content;
+}
+
+.selected-album {
+    @include glass-panel;
+    grid-area: 1 / 1;
+    min-width: 0;
+
+    padding: 10px 12px 12px 12px;
+
+    // let pointer events reach the canvas bellow
+    pointer-events: auto;
+
+    display: flex;
+    justify-content: space-between;
+
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.4s ease,
+        visibility 0s linear 0.4s;
+
+    &--active {
+        opacity: 1;
+        visibility: visible;
+        transition:
+            opacity 0.4s ease,
+            visibility 0s;
+    }
+}
+
+.selected-album__title {
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.selected-album__artist {
+    font-size: 1.2rem;
+    font-weight: 100;
+}
+
+.selected-album__button {
+    margin-left: 20px;
+}
+
+.album-strip {
+    --album-strip-height: 100px;
+    @include glass-panel;
+
+    height: var(--album-strip-height);
+    max-width: 60%;
+
+    display: flex;
+    align-items: center;
+    padding: 8px;
+
+    pointer-events: auto;
+}
+
+.album-strip__cover {
+    display: block;
+    height: calc(var(--album-strip-height) - 24px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6.5px;
+    pointer-events: none;
 }
 
 // Allow pointer events in everything but the hero so interactions with the canvas are possible.
@@ -292,6 +436,17 @@ main:has(.homepage),
         justify-content: flex-start;
     }
 
+    .hero__window-slot {
+        flex-direction: column;
+        justify-content: flex-end; // everything sits at the bottom of the screen
+        align-items: stretch;
+        gap: 12px;
+
+        > :only-child {
+            margin-left: 0;
+        }
+    }
+
     .hero__window {
         left: auto;
 
@@ -328,33 +483,69 @@ main:has(.homepage),
         left: 1rem;
         right: 1rem;
         width: 100%;
+        order: -1;
     }
 
-    .scene-control-buttons--bar {
-        width: auto;
-        position: absolute;
-        left: 1rem;
-        right: 1rem;
-        bottom: calc(1rem + env(safe-area-inset-bottom));
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+    // ======
+    // MUSIC
+    // ======
+    .music-window {
+        align-items: stretch;
     }
 
+    .album-strip {
+        max-width: 100%;
+    }
+
+    .album-strip {
+        --album-strip-height-mobile: 60px;
+        max-width: 100%;
+        height: var(--album-strip-height-mobile);
+
+        .album-strip__cover {
+            height: calc(var(--album-strip-height-mobile) - 24px);
+        }
+    }
+
+    .album-selector {
+        flex: none;
+        margin-bottom: auto;
+        margin-top: var(--nav-height, 60px);
+        gap: 10px;
+
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .selected-album__title {
+        font-size: 1rem;
+    }
+
+    .selected-album__artist {
+        font-size: 0.8rem;
+    }
+
+    // ======
+    // PHOTOS
+    // ======
     .photo-controls {
         display: flex;
         gap: 0.5rem;
     }
 
-    .hero__scroll-cue {
+    // scroll cue
+    .scroll-cue {
         display: none;
     }
 
+    // selected projects
     .selected-projects__scroller {
         height: 200px;
     }
 
+    // ========
     // ABOUT ME
+    // ========
     .about-me__window {
         margin: var(--main-padding) var(--side-padding);
         min-width: none;
@@ -366,7 +557,6 @@ main:has(.homepage),
     .about-me {
         &__photo {
             width: 70%;
-            // align-self: center;
         }
     }
 }

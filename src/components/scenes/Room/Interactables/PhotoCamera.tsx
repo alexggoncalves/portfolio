@@ -62,10 +62,11 @@ const PhotoCamera = () => {
     // Create material
     const camMat = useMemo(() => new MeshStandardMaterial({
         map: camTex,
+        color: "rgb(215, 234, 252)",
         roughness: 0.6,
-        metalness: 0.6,
+        metalness: 0.9,
         envMap: env,
-        envMapIntensity: 1.7,
+        envMapIntensity: 2,
     }), [camTex, env])
     useEffect(() => () => camMat.dispose(), [camMat]) // dispose material
 
@@ -216,7 +217,7 @@ const PhotoCamera = () => {
                         rotation={nodes.PhotoCam_LensGlass.rotation}
                     >
                         <meshPhysicalMaterial
-                            color="#111"
+                            color="#3d3d3d"
                             roughness={0.3}
                             envMap={env}
                             envMapIntensity={1}

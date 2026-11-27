@@ -6,16 +6,17 @@ import useSceneStore, { type View } from "../../../stores/sceneStore";
 import { useThree } from "@react-three/fiber";
 import { Object3D, Vector3, type PerspectiveCamera } from "three";
 
-const SENSOR = 36;
-const LANDSCAPE_FOCAL = 48;
-const PORTRAIT_FOCAL = 56;
+const SENSOR = 36; // Blender sensor size
+const LANDSCAPE_FOCAL = 48; // Focal length for landscape view
+const PORTRAIT_FOCAL = 56; // Focal length for portrait view
 
-const DRAG_SMOOTH = 0.15;
-const VIEW_SMOOTH = 0.6;
-const MOBILE_VIEW_SMOOTH = 0.7;
+const VIEW_SMOOTH = 0.6; // View change smoothness
+const MOBILE_VIEW_SMOOTH = 0.7; // View change smoothness on mobile
 
-const LEFT_LIMIT_OFFSET = 0.1;
-const RIGHT_LIMIT_OFFSET = 0.1;
+const DRAG_SMOOTH = 0.15; // Drag to explore smoothness
+const DRAG_THRESHOLD = 6 // px before it counts as a drag
+const LEFT_LIMIT_OFFSET = 0.1; // Drag left limit offset
+const RIGHT_LIMIT_OFFSET = 0.1; // Drag right limit offset
 
 const CameraRig = () => {
     const camera = useThree((s) => s.camera) as PerspectiveCamera
@@ -46,7 +47,6 @@ const CameraRig = () => {
 
     // Center position
     const center = useMemo(() => {
-
         const p = nodes.Cam_Center.getWorldPosition(new Vector3())
         const t = nodes.Cam_Center_Target.getWorldPosition(new Vector3())
         const right = new Vector3().subVectors(t, p).cross(camera.up).normalize()
@@ -61,16 +61,17 @@ const CameraRig = () => {
 
         // Return to last pan position
         if (v === 'Center') {
-             const centerOffset = isMobile ? -0.35 : 0;
+            const centerOffset = isMobile ? -0.35 : 0;
             t.y += centerOffset;
-            p.y -= centerOffset/4;
+            p.y -= centerOffset / 4;
 
+            // Add mobile pan to camera
             p.addScaledVector(center.right, pan.current)
             t.addScaledVector(center.right, pan.current)
         }
 
-        if(v === "Music"){
-            const musicOffset = isMobile ? -0.35 : 0;
+        if (v === "Music") {
+            const musicOffset = isMobile ? 0 : 0;
             t.y += musicOffset;
         }
 
@@ -89,7 +90,6 @@ const CameraRig = () => {
         controls.current.smoothTime = isMobile ? MOBILE_VIEW_SMOOTH : VIEW_SMOOTH;
 
         (async () => {
-            if (from !== 'Center' && view !== 'Center') await goTo('Center')
             await goTo(view);
         })()
     }, [view])
@@ -125,12 +125,18 @@ const CameraRig = () => {
         }
 
         const onMove = (e: PointerEvent) => {
-            if (e.pointerId !== id) return
+            if (e.pointerId !== id) return;
+
+            // Mark the first drag
+            const dx = e.clientX - startX
+            if (Math.abs(dx) > DRAG_THRESHOLD) useSceneStore.getState().markDragged()
+
             pan.current = clamp(
                 startPan - (e.clientX - startX) * limits.worldPerPx,
                 -limits.max + LEFT_LIMIT_OFFSET,
                 limits.max - RIGHT_LIMIT_OFFSET,
             )
+
             goTo('Center')
         }
 
@@ -141,7 +147,7 @@ const CameraRig = () => {
         el.addEventListener('pointerdown', onDown)
         el.addEventListener('pointermove', onMove)
         el.addEventListener('pointerup', onUp)
-        el.addEventListener('pointercancel', onUp) // fires when the browser starts scrolling
+        el.addEventListener('pointercancel', onUp)
 
         return () => {
             el.removeEventListener('pointerdown', onDown)

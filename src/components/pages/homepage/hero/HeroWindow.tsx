@@ -1,5 +1,5 @@
-import { AtIcon, SmileIcon } from "../../ui/Icons"
-import Window from "../../ui/Window"
+import { AtIcon, SmileIcon } from "../../../ui/Icons"
+import Window from "../../../ui/Window"
 
 const HeroWindow = () => {
 

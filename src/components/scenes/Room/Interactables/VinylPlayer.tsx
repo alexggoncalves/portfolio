@@ -91,6 +91,11 @@ const VinylPlayer = ({ standTex }: VinylPlayerProps) => {
         }
     })
 
+    const onClick = () => {
+        if (view === "Center")
+            setView('Music')
+    }
+
     return <>
         <Html aria-disabled position={ctaPos} className={`room-scene__cta ${view !== "Center" ? "room-scene__cta--hidden" : ""}`}>
             <img src="/ArrowLeft.svg" alt="" className="room-scene__cta-arrow" draggable="false" />
@@ -114,7 +119,7 @@ const VinylPlayer = ({ standTex }: VinylPlayerProps) => {
             position={nodes.VinylPlayer.position}
             onPointerOver={(e) => { e.stopPropagation(); setHovered(true) }}
             onPointerOut={() => setHovered(false)}
-            onClick={() => setView('Music')}
+            onClick={onClick}
         >
             <boxGeometry args={[PLAYER_W, PLAYER_H, PLAYER_D]} />
             <meshBasicMaterial transparent opacity={0} />

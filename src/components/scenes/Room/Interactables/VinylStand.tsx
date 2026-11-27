@@ -1,24 +1,27 @@
 import { useEnvironment, useGLTF, useTexture } from "@react-three/drei"
 import { useEffect, useMemo } from "react"
-import { MeshBasicMaterial, MeshPhysicalMaterial, NoColorSpace, SRGBColorSpace, Vector2, type Mesh } from "three"
+import {  MeshBasicMaterial, MeshPhysicalMaterial, NoColorSpace, Object3D, SRGBColorSpace, Vector2, type Mesh } from "three"
 import type { GLTF } from "three/examples/jsm/Addons.js"
 
-import { records } from "../../../../data/content"
+import { albums } from "../../../../data/content"
 import Record from "./Record"
 import VinylPlayer from "./VinylPlayer"
+import useSceneStore from "../../../../stores/sceneStore"
 
 type VinylStandGLTF = GLTF & {
     nodes: {
         VinylLid: Mesh
         ToneArm: Mesh
         VinylStand: Mesh
+
+        Vinyl_Slot: Object3D
     }
 }
 
-const LIGHTMAP_NEUTRAL = Math.PI;
-const REST_SHADE = 0.8;
-
 const VinylStand = () => {
+    const albumIndex = useSceneStore((s) => s.albumIndex)
+    const albumDir = useSceneStore((s) => s.albumDir)
+
     const { nodes } = useGLTF('/room/room.glb') as unknown as VinylStandGLTF
     const env = useEnvironment({ files: '/room/environments/vynilStand.hdr' })
 
@@ -43,11 +46,12 @@ const VinylStand = () => {
         data.grooveAniso.channel = 0
     }, [color, data])
 
-    const sleeveMats = useMemo(() => records.map(() => new MeshBasicMaterial({
+    const sleeveMats = useMemo(() => albums.map(() => new MeshBasicMaterial({
         map: color.albums,
         lightMap: color.sleeveLight,
-        lightMapIntensity: LIGHTMAP_NEUTRAL * REST_SHADE,
-    })), [color])
+        lightMapIntensity: 5 
+
+    })), [color, data, env])
 
     const discMat = useMemo(() => new MeshPhysicalMaterial({
         color: "#131313",
@@ -77,11 +81,20 @@ const VinylStand = () => {
             <mesh geometry={nodes.VinylStand.geometry}>
                 <meshBasicMaterial map={color.vinyl_stand} />
             </mesh>
-
             {/* Records */}
-            {records.map((r, i) => (
-                <Record key={r.album} slot={i + 1} sleeveMat={sleeveMats[i]} discMat={discMat} />
-            ))}
+            <group position={nodes.Vinyl_Slot.position}>
+                {albums.map((a, i) => (
+                    <Record
+                        key={a.title}
+                        slot={i + 1}
+                        depth={(i - albumIndex + albums.length) % albums.length}
+                        count={albums.length}
+                        dir={albumDir}
+                        sleeveMat={sleeveMats[i]}
+                        discMat={discMat}
+                    />
+                ))}
+            </group>
         </>
     )
 }

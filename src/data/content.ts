@@ -2,7 +2,7 @@ import PROJECTS from "./projects.json";
 import PEOPLE from "./people.json";
 import TAGS from "./tags.json";
 import TOOLS from "./tools.json";
-import RECORDS from "./records.json";
+import ALBUMS from "./albums.json";
 import PHOTOS from "./photos.json"
 
 // Media types
@@ -105,12 +105,14 @@ export type Tool = {
     title: string;
 };
 
-export type Record = {
-    album: string;
+export type Album = {
+    id:string;
+    title: string;
     artist: string;
-    year: String;
+    year: string;
+    coverSrc:string;
     track: string;
-    trackUrl: string;
+    trackSrc: string;
 }
 
 export type Photo = {
@@ -122,13 +124,14 @@ export const projects = PROJECTS as Project[];
 export const people = PEOPLE as Person[];
 export const tags = TAGS as Tag[];
 export const tools = TOOLS as Tool[];
-export const records = RECORDS as Record[];
+export const albums = ALBUMS as Album[];
 export const photos = PHOTOS as Photo[]
 
 // Images to Preload
 const thumbnailUrls = projects.map((project) => project.thumbnailSrc);
 const toolUrls = tools.map((tool) => tool.src);
-export const imagesToPreload = [...thumbnailUrls, ...toolUrls];
+const albumsUrl = albums.map((album)=>album.coverSrc) 
+export const imagesToPreload = [...thumbnailUrls, ...toolUrls, ...albumsUrl];
 
 export function getProjectById(id: string): Project | null {
     const project = projects.find((work) => work.id === id);
