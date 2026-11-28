@@ -4,13 +4,14 @@ import { Group, LinearFilter, MathUtils, MeshStandardMaterial, Object3D, Perspec
 import type { GLTF } from "three/examples/jsm/Addons.js"
 import { useFrame } from "@react-three/fiber"
 
-import useMediaQuery, { MOBILE_QUERY } from "../../../../utils/useMediaQuery"
-import useSceneStore from "../../../../stores/sceneStore"
+import useMediaQuery, { MOBILE_QUERY } from "../../../../../../utils/useMediaQuery"
+import useSceneStore from "../../../../../../stores/sceneStore"
 
 import CamScreen from "./CamScreen"
-import CamButton from "./CamButton"
 
-import { photos } from "../../../../data/content"
+import { photos } from "../../../../../../data/content"
+import CamButton from "./CamButton"
+import usePhotosStore from "../../../../../../stores/photosStore"
 
 type PhotoCameraGLTF = GLTF & {
     nodes: {
@@ -143,9 +144,9 @@ const PhotoCamera = () => {
     }, [hovered, camMat, view])
 
     // Photo index
-    const photoIndex = useSceneStore((s) => s.photoIndex)
-    const stepPhoto = useSceneStore((s) => s.stepPhoto)
-    const photoPress = useSceneStore((s) => s.photoPress)
+    const photoIndex = usePhotosStore((s) => s.photoIndex)
+    const stepPhoto = usePhotosStore((s) => s.stepPhoto)
+    const photoPress = usePhotosStore((s) => s.photoPress)
 
     useEffect(() => {
         if (photoPress.id === 0) return // skip on mount

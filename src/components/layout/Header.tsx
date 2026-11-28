@@ -8,7 +8,7 @@ import useUIStore from "../../stores/UIStore";
 import { MenuIcon, CloseIcon, Logo, ArrowUpRightIcon, GithubIcon, LinkedInIcon, DownloadIcon } from "../ui/Icons";
 import Window from "../ui/Window";
 import { SplitButton, WindowActionButton } from "../ui/Buttons";
-import { padNumber } from "../../utils/stringUtils";
+import { padNumber } from "../../utils/formatUtils";
 import usePageNavigate from "../../hooks/usePageNavigate";
 import PageLink from "../ui/PageLink";
 

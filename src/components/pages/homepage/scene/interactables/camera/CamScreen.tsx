@@ -1,7 +1,7 @@
 import { Text, useTexture } from "@react-three/drei"
 import { SRGBColorSpace, type Mesh } from "three"
 
-import { type Photo } from "../../../../data/content"
+import { type Photo } from "../../../../../../data/content"
 import { useMemo } from "react"
 
 type PhotoCameraScreenProps = {

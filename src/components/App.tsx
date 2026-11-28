@@ -7,7 +7,7 @@ import Header from "./layout/Header";
 import Footer from "./layout/Footer";
 
 import ProjectViewer from "./pages/project-viewer/ProjectViewer";
-import RoomScene from "./scenes/Room/RoomScene";
+import RoomScene from "./pages/homepage/scene/RoomScene";
 
 import useScrollReset from "../hooks/useScrollReset";
 import useSection from "../hooks/useSection";

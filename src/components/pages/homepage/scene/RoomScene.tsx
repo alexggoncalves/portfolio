@@ -4,12 +4,12 @@ import { Canvas } from "@react-three/fiber";
 import { Suspense, useEffect, useRef, useState } from "react";
 import Room from "./Room";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
-import CameraRig from "./CameraRig";
-import Stars from "./Dynamic/Stars";
+import CameraRig from "./dynamic/CameraRig";
+import Stars from "./dynamic/Stars";
 import { Preload } from "@react-three/drei";
-import useSceneStore from "../../../stores/sceneStore";
-import FocusDepthOfField from "./FocusDepthOfField";
-import useMediaQuery, { MOBILE_QUERY } from "../../../utils/useMediaQuery";
+import useSceneStore from "../../../../stores/sceneStore";
+import FocusDepthOfField from "./interactables/camera/FocusDepthOfField";
+import useMediaQuery, { MOBILE_QUERY } from "../../../../utils/useMediaQuery";
 
 const SceneReady = () => {
     const setReady = useSceneStore(s => s.setReady)

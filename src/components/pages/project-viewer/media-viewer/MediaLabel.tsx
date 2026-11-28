@@ -1,4 +1,4 @@
-import { padNumber } from "../../../../utils/stringUtils";
+import { padNumber } from "../../../../utils/formatUtils";
 
 type Props = {
     index: number,

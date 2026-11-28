@@ -1,12 +1,12 @@
 import { useGLTF, useTexture } from "@react-three/drei"
 import { LinearFilter, Object3D, SRGBColorSpace, type Mesh } from "three"
 import type { GLTF } from "three/examples/jsm/Addons.js"
-import Moon from "./Dynamic/Moon"
-import Ocean from "./Dynamic/Ocean"
-import VinylStand from "./Interactables/VinylStand"
-import PhotoCamera from "./Interactables/PhotoCamera"
-import CandleFlame from "./Dynamic/CandleFlame"
-import useMediaQuery, { MOBILE_QUERY } from "../../../utils/useMediaQuery"
+import Moon from "./dynamic/Moon"
+import Ocean from "./dynamic/Ocean"
+import VinylStand from "./interactables/VinylStand"
+import PhotoCamera from "./interactables/camera/PhotoCamera"
+import CandleFlame from "./dynamic/CandleFlame"
+import useMediaQuery, { MOBILE_QUERY } from "../../../../utils/useMediaQuery"
 import { useMemo } from "react"
 
 type RoomGLTF = GLTF & {

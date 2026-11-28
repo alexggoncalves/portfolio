@@ -1,12 +1,12 @@
-import useSceneStore from "../../../../../stores/sceneStore"
 import ThumbnailStrip from "../../../../ui/ThumbnailStrip";
 
 import { albums } from "../../../../../data/content";
+import useTurntableStore from "../../../../../stores/turntableStore";
 
 const AlbumSelector = () => {
-    const albumIndex = useSceneStore((s) => s.albumIndex);
-    const goToAlbum = useSceneStore((s) => s.goToAlbum);
-    const albumBusy = useSceneStore((s) => s.albumBusy)
+    const albumIndex = useTurntableStore((s) => s.albumIndex);
+    const goToAlbum = useTurntableStore((s) => s.goToAlbum);
+    const albumBusy = useTurntableStore((s) => s.albumBusy)
 
     return (
         <div className="album-selector">

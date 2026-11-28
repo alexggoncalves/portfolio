@@ -1,8 +1,8 @@
-import useMediaQuery, { MOBILE_QUERY } from "../../../utils/useMediaQuery";
+import useMediaQuery, { MOBILE_QUERY } from "../../../../../utils/useMediaQuery";
 import { CameraControls, useGLTF } from "@react-three/drei";
 import { useEffect, useMemo, useRef } from "react";
 import { clamp, radToDeg } from "three/src/math/MathUtils.js";
-import useSceneStore, { type View } from "../../../stores/sceneStore";
+import useSceneStore, { type View } from "../../../../../stores/sceneStore";
 import { useThree } from "@react-three/fiber";
 import { Object3D, Vector3, type PerspectiveCamera } from "three";
 

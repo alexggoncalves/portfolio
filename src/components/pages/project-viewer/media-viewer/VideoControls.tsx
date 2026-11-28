@@ -1,12 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type RefObject } from "react";
 import { MutedIcon, PauseIcon, PlayIcon, VolumeIcon } from "../../../ui/Icons";
-
-const formatTime = (seconds: number) => {
-    if (!Number.isFinite(seconds)) return "0:00";
-    const m = Math.floor(seconds / 60);
-    const s = Math.floor(seconds % 60);
-    return `${m}:${String(s).padStart(2, "0")}`;
-};
+import { formatTime } from "../../../../utils/formatUtils";
 
 const TIME_SKIP = 5 // seconds
 

@@ -1,23 +1,23 @@
 import { useMemo } from "react"
 import { albums, type Album } from "../../../../../data/content"
 import useSceneStore from "../../../../../stores/sceneStore"
-import { ExternalLinkIcon, ReturnIcon, VinylIcon } from "../../../../ui/Icons"
+import { ReturnIcon, VinylIcon } from "../../../../ui/Icons"
 import Window from "../../../../ui/Window"
-import { ExternalLink } from "../../../../ui/Buttons"
-
+import FavoriteTrack from "./FavoriteTrack"
+import useTurntableStore from "../../../../../stores/turntableStore"
 
 const MusicWindow = () => {
     const setView = useSceneStore((s) => s.setView)
     const view = useSceneStore((s) => s.view)
 
-    const nowPlaying = useSceneStore((s) => s.nowPlaying)
+    const nowPlaying = useTurntableStore((s) => s.nowPlaying)
 
     const album = useMemo<Album>(() => albums[nowPlaying], [nowPlaying])
 
     const headerLeft = <span>NOW PLAYING • SIDE A</span>
     const headerRight = <VinylIcon className='window-header__icon' />
 
-     const onReturn = () => {
+    const onReturn = () => {
         if (view === "Music") {
             setView("Center")
         } else setView("Music")
@@ -40,25 +40,16 @@ const MusicWindow = () => {
                 headerRight={headerRight}
                 className="hero__window"
             >
-                <div className="music-window__header">
-                    <span>{album.title}</span>
-                    <div>
+                <div className="current-album">
+                    <span className="current-album__title">{album.title}</span>
+                    <div className="current-album__details">
                         <span>{album.artist}</span>
                         <span aria-disabled> • </span>
                         <span>{album.year}</span>
                     </div>
                 </div>
-                <div className="music-window__fav-track">
-                    {album.track}
-                </div>
-                <div className="music-window__track-controls">
 
-                </div>
-                
-                <ExternalLink href="" label="Go to track's apple music page">
-                    Listen in apple music
-                    <ExternalLinkIcon />
-                </ExternalLink>
+                <FavoriteTrack album={album} />
             </Window>
         </div>
     )

@@ -3,10 +3,10 @@ import { useEffect, useMemo } from "react"
 import {  MeshBasicMaterial, MeshPhysicalMaterial, NoColorSpace, Object3D, SRGBColorSpace, Vector2, type Mesh } from "three"
 import type { GLTF } from "three/examples/jsm/Addons.js"
 
-import { albums } from "../../../../data/content"
-import Record from "./Record"
+import { albums } from "../../../../../data/content"
+import Album from "./albums/Album"
 import VinylPlayer from "./VinylPlayer"
-import useSceneStore from "../../../../stores/sceneStore"
+import useTurntableStore from "../../../../../stores/turntableStore"
 
 type VinylStandGLTF = GLTF & {
     nodes: {
@@ -19,8 +19,8 @@ type VinylStandGLTF = GLTF & {
 }
 
 const VinylStand = () => {
-    const albumIndex = useSceneStore((s) => s.albumIndex)
-    const albumDir = useSceneStore((s) => s.albumDir)
+    const albumIndex = useTurntableStore((s) => s.albumIndex)
+    const albumDir = useTurntableStore((s) => s.albumDir)
 
     const { nodes } = useGLTF('/room/room.glb') as unknown as VinylStandGLTF
     const env = useEnvironment({ files: '/room/environments/vynilStand.hdr' })
@@ -81,10 +81,11 @@ const VinylStand = () => {
             <mesh geometry={nodes.VinylStand.geometry}>
                 <meshBasicMaterial map={color.vinyl_stand} />
             </mesh>
-            {/* Records */}
+            
+            {/* Albums */}
             <group position={nodes.Vinyl_Slot.position}>
                 {albums.map((a, i) => (
-                    <Record
+                    <Album
                         key={a.title}
                         slot={i + 1}
                         depth={(i - albumIndex + albums.length) % albums.length}

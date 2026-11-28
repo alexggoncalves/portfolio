@@ -2,7 +2,7 @@ import { useCursor } from "@react-three/drei"
 import { type ThreeEvent } from "@react-three/fiber"
 import { useEffect, useMemo, useState } from "react"
 import { type Mesh, type MeshStandardMaterial } from "three"
-import useSceneStore from "../../../../stores/sceneStore"
+import usePhotosStore from "../../../../../../stores/photosStore"
 
 type CamButtonProps = {
     node: Mesh
@@ -32,7 +32,7 @@ const CamButton = ({ node, camMaterial, active, dir, onPress, hoverIntensity = 0
         mat.emissiveIntensity = intensity
     }, [hovered, pressed, active, mat, hoverIntensity])
 
-    const photoPress = useSceneStore((s) => s.photoPress)
+    const photoPress = usePhotosStore((s) => s.photoPress)
 
     useEffect(() => {
         if (photoPress.id === 0 || photoPress.dir !== dir || !active) return

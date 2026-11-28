@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import useSceneStore from "../../../../stores/sceneStore";
+import useSceneStore from "../../../../../stores/sceneStore";
 import { Html, useCursor, useEnvironment, useGLTF } from "@react-three/drei";
 import { Mesh, MeshBasicMaterial, Quaternion, Texture, Vector3, type TextureEventMap } from "three";
 import type { GLTF } from "three/examples/jsm/Addons.js";
