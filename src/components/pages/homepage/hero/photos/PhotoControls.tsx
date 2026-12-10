@@ -1,11 +1,11 @@
-import useSceneStore from "../../../../../stores/sceneStore"
+
+import usePhotosStore from "../../../../../stores/photosStore";
+import useSceneStore from "../../../../../stores/sceneStore";
 import { ChevronLeft, ChevronRight, ReturnIcon } from "../../../../ui/Icons";
 
 const PhotoControls = () => {
-    const stepPhoto = useSceneStore((s) => s.stepPhoto)
+    const stepPhoto = usePhotosStore((s) => s.stepPhoto)
     const setView = useSceneStore((s) => s.setView)
-
-
 
     return (
         <div className="scene-control-buttons">

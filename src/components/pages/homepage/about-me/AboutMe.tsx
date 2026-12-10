@@ -1,6 +1,7 @@
-import useReveal from "../../../hooks/useReveal";
-import { StarIcon } from "../../ui/Icons";
-import Window from "../../ui/Window";
+import useReveal from "../../../../hooks/useReveal";
+import { StarIcon } from "../../../ui/Icons";
+import Window from "../../../ui/Window";
+import CatWindow from "./CatWindow";
 
 function AboutMe() {
     const { ref, revealed } = useReveal<HTMLDivElement>();
@@ -14,7 +15,7 @@ function AboutMe() {
     </>
 
     return (
-        <div ref={ref} className={`reveal ${revealed ? "reveal--visible" : ""}`}>
+        <div ref={ref} className={`homepage__about-me`}>
             <Window
                 title="About me"
                 headerLeft={leftHeader}
@@ -46,8 +47,9 @@ function AboutMe() {
                     </div>
 
                 </div>
-
+                
             </Window>
+            <CatWindow />
         </div>
 
     );

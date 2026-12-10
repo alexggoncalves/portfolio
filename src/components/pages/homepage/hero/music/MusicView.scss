@@ -14,9 +14,9 @@
     > .hero__window {
         pointer-events: auto;
         margin-top: 0;
-        min-width: 400px;
-        
-        .window__content{
+        width: 400px;
+
+        .window__content {
             padding-top: 12px;
             padding-bottom: 18px;
         }
@@ -29,7 +29,6 @@
     &__title {
         font-size: 1.7rem;
         font-weight: 700;
-        
     }
 
     &__details {
@@ -42,43 +41,42 @@
 .favorite-track {
     display: flex;
     flex-direction: column;
-    
-    &__label{
+
+    &__label {
         font-size: 0.8rem;
         text-transform: uppercase;
-        color: rgb(180,180,180);
+        color: rgb(180, 180, 180);
     }
 
-    &__title{
+    &__title {
         font-size: 1.3rem;
-        
     }
 }
 
-.track-controls{
+.track-controls {
     display: flex;
     align-items: center;
     margin: 12px 0;
 
-    &__button{
+    &__button {
         width: 35px;
         height: 35px;
         background-color: white;
         border-radius: 50%;
         // margin-left: -2px;
 
-        svg{
+        svg {
             color: var(--background-color);
             width: 15px;
             height: auto;
         }
     }
 
-    &__progress-bar{
+    &__progress-bar {
         height: 4px;
         border-radius: 25px;
         flex-grow: 1;
-        background-color: rgb(200,200,200);
+        background-color: rgb(200, 200, 200);
         margin: 0 10px;
     }
 
@@ -185,6 +183,11 @@
 @include mobile {
     .music-window {
         align-items: stretch;
+
+        > .hero__window {
+            width: 100%;
+            
+        }
     }
 
     .album-strip {

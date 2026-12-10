@@ -7,6 +7,9 @@ const AlbumSelector = () => {
     const albumIndex = useTurntableStore((s) => s.albumIndex);
     const goToAlbum = useTurntableStore((s) => s.goToAlbum);
     const albumBusy = useTurntableStore((s) => s.albumBusy)
+    const nowPlaying = useTurntableStore((s) => s.nowPlaying)
+    const nextAlbum = useTurntableStore((s) => s.nextAlbum)
+    const switchTo = useTurntableStore((s) => s.switchTo)
 
     return (
         <div className="album-selector">
@@ -18,7 +21,13 @@ const AlbumSelector = () => {
                             <div className="selected-album__title">{a.title}</div>
                             <div className="selected-album__artist">{a.artist}</div>
                         </div>
-                        <button className="selected-album__button">SWITCH</button>
+                        <button
+                            className="selected-album__button"
+                            disabled={i === nowPlaying || nextAlbum !== null}
+                            onClick={() => switchTo(i)}
+                        >
+                            SWITCH
+                        </button>
                     </div>
                 })}
             </div>

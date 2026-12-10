@@ -3,18 +3,17 @@ import { useEffect, useMemo } from "react"
 import {  MeshBasicMaterial, MeshPhysicalMaterial, NoColorSpace, Object3D, SRGBColorSpace, Vector2, type Mesh } from "three"
 import type { GLTF } from "three/examples/jsm/Addons.js"
 
-import { albums } from "../../../../../data/content"
+import { albums } from "../../../../../../data/content"
 import Album from "./albums/Album"
 import VinylPlayer from "./VinylPlayer"
-import useTurntableStore from "../../../../../stores/turntableStore"
+import useTurntableStore from "../../../../../../stores/turntableStore"
 
 type VinylStandGLTF = GLTF & {
     nodes: {
         VinylLid: Mesh
         ToneArm: Mesh
         VinylStand: Mesh
-
-        Vinyl_Slot: Object3D
+        Albums_Slot: Object3D
     }
 }
 
@@ -48,8 +47,7 @@ const VinylStand = () => {
 
     const sleeveMats = useMemo(() => albums.map(() => new MeshBasicMaterial({
         map: color.albums,
-        lightMap: color.sleeveLight,
-        lightMapIntensity: 5 
+        color: "#beaf94",
 
     })), [color, data, env])
 
@@ -59,10 +57,10 @@ const VinylStand = () => {
         metalness: 0.5,
         normalMap: data.grooveNormal,
         normalScale: new Vector2(1, 1),
-        anisotropy: 1,
+        anisotropy: 0.3,
         anisotropyMap: data.grooveAniso,
         envMap: env,
-        envMapIntensity: 0.5,
+        envMapIntensity: 0.4,
     }), [color, data, env])
 
 
@@ -83,7 +81,7 @@ const VinylStand = () => {
             </mesh>
             
             {/* Albums */}
-            <group position={nodes.Vinyl_Slot.position}>
+            <group position={nodes.Albums_Slot.position}>
                 {albums.map((a, i) => (
                     <Album
                         key={a.title}

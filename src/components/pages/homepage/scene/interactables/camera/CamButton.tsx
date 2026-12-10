@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react"
 import { type Mesh, type MeshStandardMaterial } from "three"
 import usePhotosStore from "../../../../../../stores/photosStore"
 
+
 type CamButtonProps = {
     node: Mesh
     camMaterial: MeshStandardMaterial

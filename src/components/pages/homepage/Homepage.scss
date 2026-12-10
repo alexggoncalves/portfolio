@@ -266,9 +266,16 @@ main:has(.homepage),
 // ABOUT ME
 // ==========
 
+.homepage__about-me {
+    display: flex;
+    flex-direction: row;
+    gap: calc(var(--main-padding) * 2);
+    margin: 0 var(--side-padding);
+
+}
+
 .about-me__window {
-    margin: 0 auto var(--main-padding) auto;
-    width: fit-content;
+
     .window__content {
         display: flex;
         flex-direction: row;
@@ -283,7 +290,7 @@ main:has(.homepage),
 
     &__photo {
         aspect-ratio: 3/4;
-        width: 300px;
+        width: 240px;
         background-color: rgba(127, 255, 212, 0.219);
         border-radius: 8px;
         overflow: hidden;
@@ -324,6 +331,19 @@ main:has(.homepage),
     p {
         margin: 0;
         margin-bottom: 15px;
+    }
+}
+
+.cat-tv__window {
+    // flex-grow: 1;
+    aspect-ratio: 1;
+
+    canvas {
+        border-radius: 8px;
+    }
+
+    .window__content {
+        padding: 16px;
     }
 }
 

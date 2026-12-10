@@ -3,7 +3,7 @@ import ProjectCard from "../projects-grid/ProjectCard";
 import useHorizontalDragScroll from "../../../hooks/useHorizontalDragScroll";
 import Window from "../../ui/Window";
 import { ChevronRight } from "../../ui/Icons";
-import useReveal from "../../../hooks/useReveal";
+// import useReveal from "../../../hooks/useReveal";
 import PageLink from "../../ui/PageLink";
 
 const SELECTED_PROJECTS_IDS = ["endless", "muse", "malleus-vr", "endless-purrs", "crimes-exemplares-digital", "mirage", "undone", "frogger-vr"]
@@ -11,7 +11,7 @@ const SELECTED_PROJECTS_IDS = ["endless", "muse", "malleus-vr", "endless-purrs",
 function SelectedProjects() {
     const { viewportRef, trackRef, onPointerDown, indicatorRef } =
         useHorizontalDragScroll();
-    const { ref, revealed } = useReveal<HTMLDivElement>();
+    // const { ref, revealed } = useReveal<HTMLDivElement>();
 
     const selectedProjects = SELECTED_PROJECTS_IDS
         .map((id) => projects.find((p) => p.id === id))
@@ -31,7 +31,7 @@ function SelectedProjects() {
     </>
 
     return (
-        <div ref={ref} className={`reveal ${revealed ? "reveal--visible" : ""}`}>
+        // <div ref={ref} className={`reveal ${revealed ? "reveal--visible" : ""}`}>
             <Window
                 title="Featured projects"
                 headerLeft={leftHeader}
@@ -67,7 +67,7 @@ function SelectedProjects() {
                 </div>
 
             </Window>
-        </div>
+        // </div>
 
     );
 }

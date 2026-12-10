@@ -112,7 +112,7 @@ export type Album = {
     year: string;
     coverSrc:string;
     track: string;
-    trackSrc: string;
+    appleMusicId: string;
 }
 
 export type Photo = {
@@ -127,11 +127,14 @@ export const tools = TOOLS as Tool[];
 export const albums = ALBUMS as Album[];
 export const photos = PHOTOS as Photo[]
 
-// Images to Preload
+// Images to preload
 const thumbnailUrls = projects.map((project) => project.thumbnailSrc);
 const toolUrls = tools.map((tool) => tool.src);
 const albumsUrl = albums.map((album)=>album.coverSrc) 
 export const imagesToPreload = [...thumbnailUrls, ...toolUrls, ...albumsUrl];
+
+// Song previews to preload
+export const songsToPreload = albums.map((album) => album.appleMusicId).filter((id): id is string => !!id);
 
 export function getProjectById(id: string): Project | null {
     const project = projects.find((work) => work.id === id);

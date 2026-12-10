@@ -1,4 +1,4 @@
-import AboutMe from "./AboutMe";
+import AboutMe from "./about-me/AboutMe";
 import Hero from "./hero/Hero";
 import "./Homepage.scss";
 import "./hero/music/MusicView.scss"

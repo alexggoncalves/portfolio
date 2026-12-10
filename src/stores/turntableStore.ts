@@ -1,9 +1,35 @@
 import { create } from "zustand";
 import { albums } from "../data/content";
+import { getPreviewUrl, preloadApplePreview } from "../data/audio";
 
-export type TurntableState = "Center" | "Camera" | "Music" ;
+// Shared audio for the tracks
+export const turntableAudio = new Audio();
+let startAt = 0;
+
+const loadTrack = (index: number) => {
+    const src = getPreviewUrl(albums[index].appleMusicId);
+
+    if (src) turntableAudio.src = src;
+    else turntableAudio.removeAttribute("src");
+
+    turntableAudio.load();
+};
+
+// Load track at index 0
+const firstId = albums[0].appleMusicId;
+if (firstId) preloadApplePreview(firstId).then(() => loadTrack(0));
+
+export type TurntableState =
+    | "idle"
+    | "playing"
+    | "paused"
+    | "armIn"
+    | "armOut"
+    | "discOut"
+    | "discIn";
 
 type TurntableStoreState = {
+    // Album browse
     albumIndex: number;
     albumDir: 1 | -1;
     albumBusy: boolean;
@@ -12,7 +38,14 @@ type TurntableStoreState = {
     goToAlbum: (index: number) => void;
     albumStepDone: () => void;
 
+    // Discs and playback
+    state: TurntableState;
     nowPlaying: number;
+    nextAlbum: number | null; // album being switched to, null when not switching
+    play: () => void;
+    pause: () => void;
+    switchTo: (index: number) => void;
+    stepDone: () => void;
 };
 
 const useTurntableStore = create<TurntableStoreState>((set, get) => ({
@@ -20,9 +53,10 @@ const useTurntableStore = create<TurntableStoreState>((set, get) => ({
     albumDir: 1,
     albumBusy: false,
     albumPending: 0,
-    nowPlaying: 0,
 
     stepAlbum: (dir) => {
+        if (get().nextAlbum !== null) return;
+
         if (get().albumBusy) {
             set((s) => ({ albumPending: s.albumPending + dir })); // remember every click
             return;
@@ -35,6 +69,8 @@ const useTurntableStore = create<TurntableStoreState>((set, get) => ({
     },
 
     goToAlbum: (target) => {
+        if (get().nextAlbum !== null) return;
+
         const n = albums.length;
         const { albumIndex, albumPending } = get();
 
@@ -60,6 +96,64 @@ const useTurntableStore = create<TurntableStoreState>((set, get) => ({
             get().stepAlbum(dir);
         }
     },
+
+    state: "idle",
+    nowPlaying: 0,
+    nextAlbum: null,
+
+    play: () => {
+        const { state } = get();
+        if (state !== "idle" && state !== "paused") return;
+
+        startAt = state === "paused" ? turntableAudio.currentTime : 0;
+        turntableAudio.muted = true;
+        turntableAudio.play().catch(() => {});
+        set({ state: "armIn" });
+    },
+
+    pause: () => {
+        if (get().state !== "playing") return;
+        turntableAudio.pause();
+        set({ state: "paused" });
+    },
+
+    switchTo: (index) => {
+        const { state, nowPlaying, albumBusy } = get();
+        if (albumBusy || index === nowPlaying) return;
+        if (state !== "idle" && state !== "playing" && state !== "paused")
+            return;
+
+        turntableAudio.pause();
+        set({
+            nextAlbum: index,
+            state: state === "idle" ? "discOut" : "armOut",
+        });
+    },
+
+    stepDone: () => {
+        const { state, nextAlbum } = get();
+
+        if (state === "armIn") {
+            // Needle is on the record
+            turntableAudio.currentTime = startAt;
+            turntableAudio.muted = false;
+            set({ state: "playing" });
+        } else if (state === "armOut") {
+            set({ state: nextAlbum === null ? "idle" : "discOut" });
+        } else if (state === "discOut") {
+            // Old disc is back in its sleeve, bring the new one
+            loadTrack(nextAlbum!);
+            set({ nowPlaying: nextAlbum!, state: "discIn" });
+        } else if (state === "discIn") {
+            set({ nextAlbum: null, state: "idle" });
+        }
+    },
 }));
+
+// Song ended, arm goes back to rest
+turntableAudio.addEventListener("ended", () => {
+    if (useTurntableStore.getState().state === "playing")
+        useTurntableStore.setState({ state: "armOut" });
+});
 
 export default useTurntableStore;

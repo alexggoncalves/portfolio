@@ -1,7 +1,7 @@
 import { useGLTF } from "@react-three/drei"
 import type { Mesh } from "three"
 import type { GLTF } from "three/examples/jsm/Addons.js"
-import { padNumber } from "../../../../../../utils/formatUtils"
+import { padNumber } from "../../../../../../../utils/formatUtils"
 
 type AlbumNodeName =
     | `Album_${string}_Sleeve`

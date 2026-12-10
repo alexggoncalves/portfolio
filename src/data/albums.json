@@ -6,7 +6,7 @@
         "year": "2016",
         "coverSrc": "https://cloud.alexgg.com/albums/blonde.webp",
         "track": "Nights",
-        "trackSrc": ""
+        "appleMusicId": "1146195720"
     },
     {
         "id": "tears",
@@ -14,8 +14,8 @@
         "artist": "This Mortal Coil",
         "year": "1984",
         "coverSrc": "https://cloud.alexgg.com/albums/itll_end_in_tears.webp",
-        "track": "",
-        "trackSrc": ""
+        "track": "Barramundi",
+        "appleMusicId": "545247957"
     },
     {
         "id": "home",
@@ -24,7 +24,7 @@
         "year": "2019",
         "coverSrc": "https://cloud.alexgg.com/albums/when_i_get_home.webp",
         "track": "Almeda",
-        "trackSrc": ""
+        "appleMusicId": "1454595840"
     },
     {
         "id": "colour",
@@ -32,8 +32,8 @@
         "artist": "Jamie xx",
         "year": "2015",
         "coverSrc": "https://cloud.alexgg.com/albums/in_colour.webp",
-        "track": "",
-        "trackSrc": ""
+        "track": "Sleep Sound",
+        "appleMusicId": "1571987291"
     },
     {
         "id": "orange",
@@ -42,7 +42,7 @@
         "year": "2012",
         "coverSrc": "https://cloud.alexgg.com/albums/channel_orange.webp",
         "track": "Pyramids",
-        "trackSrc": ""
+        "appleMusicId": "1440766589"
     },
     {
         "id": "promise",
@@ -50,8 +50,8 @@
         "artist": "Sade",
         "year": "1985",
         "coverSrc": "https://cloud.alexgg.com/albums/promise.webp",
-        "track": "",
-        "trackSrc": ""
+        "track": "Fear",
+        "appleMusicId": "211678034"
     },
     {
         "id": "mundo",
@@ -59,8 +59,8 @@
         "artist": "Khruangbin",
         "year": "2018",
         "coverSrc": "https://cloud.alexgg.com/albums/con_todo_el_mundo.webp",
-        "track": "",
-        "trackSrc": ""
+        "track": "Friday Morning",
+        "appleMusicId": "1767464342"
     },
     {
         "id": "querer",
@@ -68,8 +68,8 @@
         "artist": "Rosalía",
         "year": "2018",
         "coverSrc": "https://cloud.alexgg.com/albums/el_mal_querer.webp",
-        "track": "",
-        "trackSrc": ""
+        "track": "Que No Salga La Luna",
+        "appleMusicId": "1436310308"
     },
     {
         "id": "ooz",
@@ -77,7 +77,7 @@
         "artist": "King Krule",
         "year": "2017",
         "coverSrc": "https://cloud.alexgg.com/albums/the_ooz.webp",
-        "track": "",
-        "trackSrc": ""
+        "track": "Czech One",
+        "appleMusicId": "1273305644"
     }
 ]

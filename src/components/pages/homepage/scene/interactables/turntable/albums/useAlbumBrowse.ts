@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, type RefObject } from "react"
 import type { Group, Vector3 } from "three"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
-import useTurntableStore from "../../../../../../stores/turntableStore"
+import useTurntableStore from "../../../../../../../stores/turntableStore"
 import {
     ARC_TIME, DROP_AT, SHUFFLE_DELAY, SHUFFLE_TIME,
     isWrap, liftFor, stackPosition,

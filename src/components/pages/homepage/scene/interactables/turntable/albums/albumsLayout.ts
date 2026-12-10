@@ -12,6 +12,11 @@ export const DROP_AT = 0.8;
 export const SHUFFLE_DELAY = 0.35;
 export const SHUFFLE_TIME = 0.4;
 
+// Switch animation
+export const SLIDE_OUT = 0.37; // how far the disc slides out of the sleeve
+export const FLY_ARC = 0.09; // how high the disc arcs while flying
+export const FLY_TIME = 1.2;
+
 // How high a sleeve has to rise to go over all the ones in front
 export const liftFor = (count: number) =>
     (SLEEVE_H + RISE * count + CLEAR) / Math.cos(LEAN);

@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react"
 import useAlbumNodes from "./useAlbumNodes"
 import { LEAN } from "./albumsLayout"
 import { useAlbumBrowse } from "./useAlbumBrowse"
+import { useAlbumDisc } from "./useAlbumDisc"
 
 gsap.registerPlugin(useGSAP)
 
@@ -17,7 +18,7 @@ type AlbumProps = {
     discMat: MeshPhysicalMaterial
 }
 
-const Record = ({ slot, depth, count, dir, sleeveMat, discMat }: AlbumProps) => {
+const Album = ({ slot, depth, count, dir, sleeveMat, discMat }: AlbumProps) => {
     const { sleeve, discRoot, disc, discLabel } = useAlbumNodes(slot)
 
     const stackRef = useRef<Group>(null)
@@ -25,6 +26,7 @@ const Record = ({ slot, depth, count, dir, sleeveMat, discMat }: AlbumProps) => 
     const discRef = useRef<Group>(null)
 
     useAlbumBrowse({ stackRef, liftRef, depth, count, dir })
+    useAlbumDisc({ liftRef, discRef, home: discRoot.position, index: slot - 1, depth, count })
 
     return (<>
         <group ref={stackRef} rotation-x={LEAN}>
@@ -43,4 +45,4 @@ const Record = ({ slot, depth, count, dir, sleeveMat, discMat }: AlbumProps) => 
     )
 }
 
-export default Record
+export default Album

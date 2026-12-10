@@ -10,6 +10,7 @@ import { Preload } from "@react-three/drei";
 import useSceneStore from "../../../../stores/sceneStore";
 import FocusDepthOfField from "./interactables/camera/FocusDepthOfField";
 import useMediaQuery, { MOBILE_QUERY } from "../../../../utils/useMediaQuery";
+import { Perf } from "r3f-perf";
 
 const SceneReady = () => {
     const setReady = useSceneStore(s => s.setReady)
@@ -39,12 +40,15 @@ function RoomScene({ active, paused = false }: { active: boolean; paused?: boole
         >
             <Canvas
                 dpr={[1, 2]}
-                camera={{near: 0.01, far:200}}
+                camera={{ near: 0.01, far: 200 }}
                 frameloop={active && inView && !paused ? "always" : "never"}
                 flat
             >
                 <color attach="background" args={['#141414']} />
-
+                <Perf
+                    position="bottom-right"
+                    style={{ right: 100, bottom: 100, zIndex: 100 }}
+                />
                 <Suspense fallback={null}>
                     <Room />
                     <CameraRig />
@@ -53,15 +57,18 @@ function RoomScene({ active, paused = false }: { active: boolean; paused?: boole
                     <Preload all />
                     <SceneReady />
                 </Suspense>
-                
-                {!isMobile && <EffectComposer autoClear={false}>
+
+                {!isMobile && <EffectComposer
+                    multisampling={2}
+                >
                     <Bloom
                         mipmapBlur
                         luminanceThreshold={1.1}
                         luminanceSmoothing={0.1}
-                        intensity={0.5}
+                        intensity={1}
                         radius={0.4}
-                        levels={4}
+                        levels={2}
+                        resolutionScale={0.5}
                     />
                     <FocusDepthOfField />
                 </EffectComposer>
