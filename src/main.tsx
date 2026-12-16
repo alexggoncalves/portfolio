@@ -3,7 +3,7 @@ import "./components/ui/Buttons.scss"
 import "./components/ui/Window.scss"
 
 import ReactDOM from "react-dom/client";
-import { Profiler, StrictMode } from "react";
+import { StrictMode } from "react";
 import { createBrowserRouter, redirect, type LoaderFunctionArgs, RouterProvider } from "react-router";
 
 import { projectExists, imagesToPreload } from "./data/content.ts";
@@ -46,9 +46,9 @@ imagesToPreload.forEach((src) => { new Image().src = src; });
 
 ReactDOM.createRoot(root).render(
     <StrictMode>
-        <Profiler id="App" onRender={(id, phase, actualDuration) => {}}>
+        {/* <Profiler id="App" onRender={(id, phase, actualDuration) => {}}> */}
             <RouterProvider router={router} />
-        </Profiler>
+        {/* </Profiler> */}
 
     </StrictMode>
 );

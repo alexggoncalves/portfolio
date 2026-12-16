@@ -1,10 +1,10 @@
-import useReveal from "../../../../hooks/useReveal";
+// import useReveal from "../../../../hooks/useReveal";
 import { StarIcon } from "../../../ui/Icons";
 import Window from "../../../ui/Window";
 import CatWindow from "./CatWindow";
 
 function AboutMe() {
-    const { ref, revealed } = useReveal<HTMLDivElement>();
+    // const { ref, revealed } = useReveal<HTMLDivElement>();
 
     const leftHeader = <>
         <span>About me</span>
@@ -15,7 +15,7 @@ function AboutMe() {
     </>
 
     return (
-        <div ref={ref} className={`homepage__about-me`}>
+        <div className={`homepage__about-me`}>
             <Window
                 title="About me"
                 headerLeft={leftHeader}
