@@ -11,7 +11,7 @@ type WindowProps = {
 
 function Window({ title, headerLeft, headerRight, children, className = "" }: WindowProps) {
     return (
-        <section className={`window ${className}`} aria-label={title}>
+        <section className={`window glass ${className}`} aria-label={title}>
             <div className="window__header">
 
                 <div className="window__header-left">{headerLeft}</div>

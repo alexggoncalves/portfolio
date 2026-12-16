@@ -28,7 +28,7 @@
 
     height: 100%;
     overflow-x: auto;
-    overflow-y: hidden;
+    overflow-y: visible;
 
     scrollbar-width: none;
     &::-webkit-scrollbar {
@@ -62,6 +62,7 @@
     gap: 6px;
     width: max-content;
     padding: 0 var(--fade);
+    overflow-y: visible;    
 }
 
 .thumb-strip__item {
@@ -77,7 +78,10 @@
     cursor: pointer;
     transition:
         opacity 0.2s,
-        border-color 0.2s;
+        border-color 0.2s,
+        scale 0.4s;
+
+    scale: 1;
 
     &:hover {
         opacity: 0.85;

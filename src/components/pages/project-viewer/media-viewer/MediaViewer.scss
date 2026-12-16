@@ -44,7 +44,7 @@
     overflow: hidden;
     pointer-events: none;
     z-index: 0;
-    transition: opacity 0s linear 0.5s;
+    transition: opacity 0.5s ease;
 
     &.active {
         opacity: 1;
@@ -201,6 +201,7 @@ video.media:fullscreen {
     bottom: 0;
     left: 0;
     padding: 0 var(--side-padding) var(--main-padding) var(--side-padding);
+    z-index: 2;
 
     display: flex;
     justify-content: space-between;
@@ -218,7 +219,6 @@ video.media:fullscreen {
 // MEDIA STRIP
 // =============
 .media-strip {
-    @include glass-panel;
 
     height: var(--media-strip-height);
     max-width: 40%;
@@ -297,7 +297,6 @@ video.media:fullscreen {
 // MEDIA CONTROLS
 // ==============
 .media-controls {
-    @include glass-panel;
     height: 42px;
     padding: 4px 6px;
     margin-left: auto;
@@ -427,7 +426,6 @@ video.media:fullscreen {
 // LABEL
 // ==============
 .media-label {
-    @include glass-panel;
     @include mono-label(0.8rem);
     display: flex;
     flex-direction: row;

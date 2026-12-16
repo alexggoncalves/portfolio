@@ -47,7 +47,7 @@ function RoomScene({ active, paused = false }: { active: boolean; paused?: boole
                 <color attach="background" args={['#141414']} />
                 <Perf
                     position="bottom-right"
-                    style={{ right: 100, bottom: 100, zIndex: 100 }}
+                    style={{ right: 500, bottom: 100, zIndex: 100 }}
                 />
                 <Suspense fallback={null}>
                     <Room />

@@ -121,7 +121,6 @@ function VideoControls({ videoRef }: { videoRef: RefObject<HTMLVideoElement | nu
         if (video) video.muted = !video.muted;
     }
 
-
     return (
         <>
             <button

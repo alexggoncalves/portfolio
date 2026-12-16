@@ -113,7 +113,6 @@
 }
 
 .selected-album {
-    @include glass-panel;
     grid-area: 1 / 1;
     min-width: 0;
 
@@ -159,7 +158,6 @@
 // ===============
 .album-strip {
     --album-strip-height: 100px;
-    @include glass-panel;
 
     height: var(--album-strip-height);
     max-width: 60%;

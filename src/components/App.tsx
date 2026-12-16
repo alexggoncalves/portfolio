@@ -51,7 +51,7 @@ const App = () => {
         mainRef.current?.focus({ preventScroll: true });
     }, [revealed, section]);
 
-    const showFooter = section !== "work" && !projectId;
+    const showFooter = section !== "work";
 
     return (
         <>
@@ -77,7 +77,7 @@ const App = () => {
 
                                     {/* Project Sliding Overlay */}
                                     {visibleProject && (
-                                        <ProjectViewer projectId={visibleProject} isOpen={!!projectId} />
+                                        <ProjectViewer key={visibleProject} projectId={visibleProject} isOpen={!!projectId} />
                                     )}
                                 </main>
                             )}

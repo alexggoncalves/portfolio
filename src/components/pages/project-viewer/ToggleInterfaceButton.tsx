@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import { EyeClosedIcon, EyeIcon } from "../../ui/Icons";
-import useUIStore from "../../../stores/UIStore";
+import useProjectViewerStore from "../../../stores/projectViewerStore";
 
 function ToggleInterfaceButton() {
-    const interfaceHidden = useUIStore((s) => s.interfaceHidden);
-    const toggleInterface = useUIStore((s) => s.toggleInterface);
+    const interfaceHidden = useProjectViewerStore((s) => s.interfaceHidden);
+    const toggleInterface = useProjectViewerStore((s) => s.toggleInterface);
 
     const label = `${interfaceHidden ? "Show" : "Hide"} interface (H)`;
 

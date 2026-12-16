@@ -1,7 +1,7 @@
 import "./ProjectsGrid.scss";
 import { useMemo, useState } from "react";
 
-import ProjectCard from "./ProjectCard";
+import ProjectCard from "./project-card/ProjectCard";
 import Filters from "./Filters";
 import Window from "../../ui/Window";
 

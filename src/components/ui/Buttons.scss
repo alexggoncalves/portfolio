@@ -24,12 +24,12 @@ a {
 
     @media (hover: hover) {
         &:hover {
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: rgba(100, 100, 100,0.7);
         }
     }
 
     &:active {
-        background-color: rgba(255, 255, 255, 0.15);
+        background-color: rgba(100, 100, 100, 0.7);
         scale: 0.98;
     }
 
@@ -58,16 +58,16 @@ a {
 // VARIANTS
 .button--pill {
     border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 12px;
-    padding: 8px 14px 8px 14px;
+    border-radius: 8px;
+    padding: 5px 12px 5px 12px;
     font-size: 0.9rem;
-    // font-family: "Space Mono";
+    font-family: "Space Mono";
     text-transform: uppercase;
 
     > svg {
         width: 16px;
         height: 16px;
-        margin-right: 2px;
+        margin-right: 4px;
     }
 
     &.active {
@@ -79,7 +79,6 @@ a {
 }
 
 .button--glass {
-    @include glass-panel;
     @include mono-label(1rem);
     gap: 10px;
     padding: 6px 12px 7px 12px;
@@ -135,7 +134,7 @@ a {
     height: auto;
     padding: 6px;
     transform: translateX(10px);
-    background-color: rgba(255, 255, 255, 0.025);
+    background-color: rgba(46, 46, 46, 0.7);
     border: 1px solid rgba(255, 255, 255, 0.08);
 
     svg {
@@ -145,13 +144,12 @@ a {
 }
 
 .button--split {
-    @include glass-panel;
     border: 1px solid rgba(255, 255, 255, 0.1);
     // border: none;
     height: var(--menu-button-size);
     padding: 0;
     gap: 0;
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
     align-self: center;
     font-family: "Space Grotesk";

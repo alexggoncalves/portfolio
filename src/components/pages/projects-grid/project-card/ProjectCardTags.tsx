@@ -1,4 +1,4 @@
-import { getTagsById } from "../../../data/content";
+import { getTagsById } from "../../../../data/content";
 
 type ProjectCardTagsProps = {
     tagIds: string[];
@@ -17,7 +17,7 @@ function ProjectCardTags({ tagIds, maxTags = 2 }: ProjectCardTagsProps) {
             {visibleTags.map((tag) => (
                 <span
                     key={tag.id}
-                    className="project-card__tag"
+                    className="project-card__tag glass"
                     style={{
                         backgroundColor: tag.color,
                         color: "rgb(30,30,30)"
@@ -29,7 +29,7 @@ function ProjectCardTags({ tagIds, maxTags = 2 }: ProjectCardTagsProps) {
 
             {hiddenTags.length > 0 && (
                 <span
-                    className="project-card__tag project-card__tag--more"
+                    className="project-card__tag glass project-card__tag--more"
                     data-tooltip={hiddenTags.map((t) => t.name).join(" · ")}
                 >
                     +{hiddenTags.length}

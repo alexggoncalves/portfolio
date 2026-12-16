@@ -38,7 +38,7 @@ function MediaControls({ videoRef, fullscreenRef, isVideo, slideKey, fit, onTogg
     if(isVideo || !isMobile)
     return (
         
-        <div className="media-controls">
+        <div className="media-controls glass">
             {isVideo && <VideoControls key={slideKey} videoRef={videoRef} />}
             
             {!isFullscreen && !isMobile && <ToggleInterfaceButton />}

@@ -9,16 +9,16 @@ const PhotoControls = () => {
 
     return (
         <div className="scene-control-buttons">
-            <button type="button" className="button--glass" onClick={() => stepPhoto(-1)} aria-label="Previous photo">
+            <button type="button" className="button--glass glass" onClick={() => stepPhoto(-1)} aria-label="Previous photo">
                 <ChevronLeft />
             </button>
-            <button type="button" className="button--glass" onClick={() => stepPhoto(1)} aria-label="Next photo">
+            <button type="button" className="button--glass glass" onClick={() => stepPhoto(1)} aria-label="Next photo">
                 <ChevronRight />
             </button>
 
             <button
                 type="button"
-                className={`button--glass return-button`}
+                className={`button--glass glass return-button`}
                 onClick={() => setView("Center")}
             >
                 <ReturnIcon />

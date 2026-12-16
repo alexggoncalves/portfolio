@@ -138,7 +138,7 @@ const Drawer = ({ children, header, className = "", open, onOpenChange, peek = t
         )}
         <div
             ref={drawerRef}
-            className={`drawer ${peek ? "" : "drawer--hidden"} ${isSide ? "drawer--side" : ""} ${expanded ? "drawer--expanded" : ""} ${className}`}
+            className={`drawer glass ${peek ? "" : "drawer--hidden"} ${isSide ? "drawer--side" : ""} ${expanded ? "drawer--expanded" : ""} ${className}`}
             inert={!peek && !expanded} // hidden drawer can't be tabbed into
         >
             <div

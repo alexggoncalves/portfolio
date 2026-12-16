@@ -67,6 +67,7 @@ const ContactsWindow = () => {
 
                     <ArrowUpRightIcon />
                 </a>
+                <div className="list-separator" aria-hidden={true} />
                 <a
                     href="https://github.com/alexggoncalves"
                     target="_blank"
@@ -79,7 +80,7 @@ const ContactsWindow = () => {
 
                     <ArrowUpRightIcon />
                 </a>
-
+                <div className="list-separator" aria-hidden={true} />
                 <a
                     href="/download_test.pdf"
                     download="Alex_Goncalves_CV.pdf"

@@ -4,6 +4,7 @@ import TAGS from "./tags.json";
 import TOOLS from "./tools.json";
 import ALBUMS from "./albums.json";
 import PHOTOS from "./photos.json"
+import { toThumbSrc } from "../utils/mediaSrc";
 
 // Media types
 export type ImageAsset = {
@@ -128,10 +129,21 @@ export const albums = ALBUMS as Album[];
 export const photos = PHOTOS as Photo[]
 
 // Images to preload
+export function firstThumbnailSrc(project: Project): string | null {
+    const slide = project.media[0];
+    if (!slide) return null;
+
+    const media = slide.type === "single" ? slide.media : slide.items[0];
+    if (!media || media.type === "model") return null;
+
+    return media.thumbSrc ?? toThumbSrc(media.src);
+}
+
 const thumbnailUrls = projects.map((project) => project.thumbnailSrc);
+const firstThumbnailUrls = projects.map(firstThumbnailSrc).filter((src): src is string => !!src);
 const toolUrls = tools.map((tool) => tool.src);
 const albumsUrl = albums.map((album)=>album.coverSrc) 
-export const imagesToPreload = [...thumbnailUrls, ...toolUrls, ...albumsUrl];
+export const imagesToPreload = [...firstThumbnailUrls,...thumbnailUrls, ...toolUrls, ...albumsUrl];
 
 // Song previews to preload
 export const songsToPreload = albums.map((album) => album.appleMusicId).filter((id): id is string => !!id);

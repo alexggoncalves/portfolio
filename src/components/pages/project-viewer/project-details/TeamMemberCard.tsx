@@ -3,12 +3,12 @@ import {
 } from "../../../../data/content";
 import { ArrowUpRightIcon } from "../../../ui/Icons";
 
-type TeamMemberInfoProps = {
-    person: Person;
+type TeamMemberCardProps = {
+    person: Person | undefined;
     roles?: string[];
 }
 
-function TeamMemberInfo({ person, roles }: TeamMemberInfoProps) {
+function TeamMemberCard({ person, roles }: TeamMemberCardProps) {
     if (person)
         return (
             <>
@@ -36,4 +36,4 @@ function TeamMemberInfo({ person, roles }: TeamMemberInfoProps) {
         )
 }
 
-export default TeamMemberInfo;
+export default TeamMemberCard;

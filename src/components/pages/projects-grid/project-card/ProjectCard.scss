@@ -1,4 +1,4 @@
-@use "./../../../styles/mixins.scss" as *;
+@use "./../../../../styles/mixins.scss" as *;
 
 .project-card {
     display: block;
@@ -9,14 +9,25 @@
     -webkit-user-drag: none;
 
     transition:
-        background-color 0.25s ease,
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 
     background-color: rgba(255, 255, 255, 0.025);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
     padding: 14px;
+
+    @media (hover: hover) {
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+    }
+
+    &:active {
+        background-color: rgba(255, 255, 255, 0.15);
+        scale: 1;
+    }
 }
 
 .project-card.project-card--thumbnail {
@@ -84,7 +95,7 @@
     position: relative;
     aspect-ratio: 16 / 10;
     border-radius: 8px;
-    
+
     background: rgb(104, 104, 104);
 
     img {
@@ -112,9 +123,8 @@
 }
 
 .project-card__tag {
-    @include glass-panel;
     border: none;
-    
+
     border-radius: 8px;
     padding: 3px 8px 3px 8px;
     opacity: 1;
@@ -129,7 +139,7 @@
     display: flex;
     align-items: center;
     flex-shrink: 0;
-    
+
     opacity: 0.9;
     color: var(--background-color);
 }
@@ -173,7 +183,6 @@
 }
 
 .project-card__year {
-    @include glass-panel;
     @include mono-label;
     padding: 4px 8px;
     position: absolute;
@@ -192,8 +201,6 @@
 @include mobile {
     .project-card__text {
         display: none;
-        // margin: 8px 0px 2px 6px;
-        // gap: 2px;
     }
 
     .project-card {

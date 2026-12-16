@@ -9,7 +9,6 @@
     );
     --drawer-top: calc(var(--nav-height) + 4px);
 
-    @include glass-panel;
     border-bottom: 0;
     border-radius: 24px 24px 0 0;
 

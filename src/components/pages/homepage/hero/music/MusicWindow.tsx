@@ -27,7 +27,7 @@ const MusicWindow = () => {
         <div className="music-window">
             <button
                 type="button"
-                className={`button--glass return-button`}
+                className={`button--glass glass return-button`}
                 onClick={onReturn}
             >
                 <ReturnIcon />

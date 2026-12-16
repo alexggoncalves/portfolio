@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router";
 
 import { useEffect } from "react";
-import { CloseIcon } from "../../ui/Icons";
+import { ReturnIcon} from "../../ui/Icons";
 
 function ReturnButton({ enabled }: { enabled: boolean }) {
     const location = useLocation();
@@ -9,7 +9,6 @@ function ReturnButton({ enabled }: { enabled: boolean }) {
 
     const backLabel = location.pathname.startsWith("/work/") ? "Work" : "Home";
     const backPath = backLabel === "Work" ? "/work" : "/";
-
 
     useEffect(() => {
         if (!enabled) return;
@@ -31,9 +30,10 @@ function ReturnButton({ enabled }: { enabled: boolean }) {
         <>
             <Link
                 to={backPath}
-                className={`project-viewer__return`}
+                className={`project-viewer__return glass`}
             >
-                <CloseIcon />
+                <ReturnIcon />
+                Return
             </Link>
         </>
     );

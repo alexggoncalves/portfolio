@@ -1,49 +1,84 @@
 @use "./../../../../styles/mixins.scss" as *;
 
+.project-viewer__overlay.is-animating {
+    .project-details__window,
+    .project-details__window .window__content {
+        overflow: visible;
+    }
+
+    .project-viewer__panels > .window {
+        transition: none;
+       
+    }
+
+    .window {
+         pointer-events: none;
+    }
+}
+
 // ====================
 // PROJECT INFO WINDOW
 // ====================
-.project-info__window {
+.project-details__window {
     width: 500px;
     max-width: 60%;
 }
 
-.project-info {
+.project-viewer__windows > .window.project-details__window {
+    animation: none;
+}
+
+.project-details__window .window__content {
+    padding-top: 8px;
+}
+
+.project-details {
+    &__title-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    &__title {
+        width: fit-content;
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        font-size: 2.2rem;
+        margin: 0;
+    }
+
+    &__subtitle {
+        width: fit-content;
+        font-family: "Space Mono", monospace;
+        font-weight: 500;
+        font-size: 1.15rem;
+        color: rgb(220, 220, 220);
+        margin: 0;
+        text-transform: uppercase;
+    }
+
     &__tags {
+        margin-top: 10px;
+        width: fit-content;
+        max-width: 100%;
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin-bottom: 8px;
-        color: var(--background-color);
+        color: rgb(40, 50, 50);
+
         div {
             @include flex-center;
             border-radius: 8px;
             padding: 3px 10px 3px 10px;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             font-weight: 700;
             letter-spacing: 0.1px;
             font-family: "Inter", sans-serif;
         }
     }
 
-    &__title {
-        font-family: "Space Grotesk", sans-serif;
-        font-weight: 700;
-        font-size: 2.2rem;
-        margin: 0 0 2px 0;
-    }
-
-    &__subtitle {
-        font-family: "Space Mono", monospace;
-        font-weight: 400;
-        font-size: 1rem;
-        color: rgb(200, 200, 200);
-        margin: 0;
-        text-transform: uppercase;
-    }
-
     &__description {
-        margin: 18px 0 24px 0;
+        margin: 18px 0 20px 0;
 
         &-paragraph {
             font-size: 1rem;
@@ -68,17 +103,101 @@
     }
 }
 
-.list-separator {
-    background-color: rgba(255, 255, 255, 0.2);
-    margin: 0;
-    width: 100%;
-    height: 1px;
-    border-radius: 1px;
+// =============
+// PROJECT HEADING
+// =============
+.project-viewer__heading {
+    margin-bottom: calc(var(--media-strip-height) + 20px);
+    width: fit-content;
+
+    user-select: none;
+
+    transition: opacity 0.3s ease;
+
+    .project-details__tags {
+        text-shadow: none;
+    }
+
+    .project-details__title {
+        text-shadow:
+            -1px 1px 4px rgba(30, 30, 30, 0.7),
+            0 0px 4px rgba(92, 92, 92, 0.7);
+    }
+
+    .project-details__subtitle {
+        color: rgb(255, 255, 255);
+        text-shadow:
+            -1px 1px 3px rgba(12, 12, 12, 0.7),
+            0 0px 3px rgba(92, 92, 92, 0.7);
+    }
+
+    &-maximize {
+        @include glass-panel;
+        @include flex-center;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        transition:
+            background-color 0.2s ease,
+            scale 0.2s ease,
+            color 0.2s ease;
+
+        animation: none;
+
+        svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        @media (hover: hover) {
+            &:hover {
+                background-color: rgba(95, 95, 95, 0.7);
+            }
+
+            &:active {
+                background-color: rgba(90, 90, 90, 1);
+                scale: 0.98;
+            }
+        }
+    }
+}
+
+.project-details__window .project-viewer__heading-maximize {
+    opacity: 0;
+    pointer-events: none;
+}
+
+// ============
+// PANELS
+// =============
+.project-viewer__panels {
+    display: grid;
+    align-items: end;
+    justify-items: start;
+
+    > .window {
+        grid-area: 1 / 1;
+        min-width: 0;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+            opacity 0.2s ease,
+            visibility 0s 0.2s;
+    }
+
+    > .window.is-open {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.3s ease;
+    }
 }
 
 // =============
 // TOOLS
 // =============
+.project-team__window {
+    min-width: 0;
+}
 
 .project-tools {
     display: flex;
@@ -93,8 +212,6 @@
     align-items: center;
     justify-content: space-between;
     padding: 10px 0;
-
-    border-bottom: 1px solid rgb(80, 80, 80);
 
     img {
         height: 20px;
@@ -122,6 +239,8 @@
 // =============
 .project-team__window {
     max-width: 340px;
+    grid-area: 1 / 1;
+    min-width: 0;
 
     .window__content {
         padding: 12px;
@@ -180,7 +299,7 @@
 // PROJECT INFO DRAWER
 // ====================
 .project-drawer {
-    .drawer__header .project-info__tags {
+    .drawer__header .project-details__tags {
         margin-top: 10px;
         margin-left: -2px;
         margin-bottom: 0px;
@@ -191,7 +310,7 @@
         }
     }
 
-    .drawer__body .project-info__description {
+    .drawer__body .project-details__description {
         margin-top: var(--drawer-padding);
         margin-bottom: 0;
     }
@@ -226,7 +345,6 @@
     flex-direction: row;
     align-items: flex-start;
     gap: 8px;
-    
 }
 
 .project-drawer__title-group {

@@ -83,7 +83,7 @@ export const SplitButton = ({ label, icon, ref, onAction, className = "", active
     return <button
         ref={ref}
         type="button"
-        className={`button--split ${className}`}
+        className={`button--split glass ${className}`}
         onClick={onAction}
         aria-label={ariaLabel}
         aria-expanded={active}

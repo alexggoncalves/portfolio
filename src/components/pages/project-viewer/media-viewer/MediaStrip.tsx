@@ -21,7 +21,7 @@ type MediaStripProps = {
 function MediaStrip({ slides, index, setIndex, enabled }: MediaStripProps) {
     return (
         <ThumbnailStrip
-            className="media-strip"
+            className="media-strip glass"
             ariaLabel="Media thumbnails"
             itemNoun="slide"
             items={slides}

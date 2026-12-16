@@ -1,5 +1,5 @@
 import { projects, type Project } from "../../../data/content";
-import ProjectCard from "../projects-grid/ProjectCard";
+import ProjectCard from "../projects-grid/project-card/ProjectCard";
 import useHorizontalDragScroll from "../../../hooks/useHorizontalDragScroll";
 import Window from "../../ui/Window";
 import { ChevronRight } from "../../ui/Icons";

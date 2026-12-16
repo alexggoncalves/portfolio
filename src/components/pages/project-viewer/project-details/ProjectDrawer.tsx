@@ -1,24 +1,23 @@
 import type { Project } from "../../../../data/content";
 import ProjectDescription from "./ProjectDescription";
 import ProjectTags from "./ProjectTags";
-import ProjectTools from "./ProjectTools";
-import ProjectTeam from "./ProjectTeam";
+import ProjectTools from "./ProjectToolsWindow";
+import ProjectTeam from "./ProjectTeamWindow";
 import Window from "../../../ui/Window";
 import { GithubIcon, PreviewIcon, TeamIcon, ToolsIcon } from "../../../ui/Icons";
 import { ExternalLink } from "../../../ui/Buttons";
 import Drawer from "../../../ui/Drawer";
 
 
-type ProjectInfoDrawerProps = {
+type ProjectDrawerProps = {
     project: Project;
     peek?: boolean;
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
 }
 
-const ProjectInfoDrawer = ({ project, peek, open, onOpenChange }: ProjectInfoDrawerProps) => {
+const ProjectDrawer = ({ project, peek, open, onOpenChange }: ProjectDrawerProps) => {
     const header = <>
-        
         <div className="project-drawer__heading">
             <div className="project-drawer__title-group">
                 <h1 className="project-drawer__title">{project.title}</h1>
@@ -73,4 +72,4 @@ const ProjectInfoDrawer = ({ project, peek, open, onOpenChange }: ProjectInfoDra
     )
 }
 
-export default ProjectInfoDrawer;
+export default ProjectDrawer;

@@ -62,7 +62,7 @@ function ThumbnailStrip<T>({
     }, [keyboard, count, step]);
 
     return (
-        <nav className={`thumb-strip ${className ?? ""}`} aria-label={ariaLabel}>
+        <nav className={`thumb-strip glass ${className ?? ""}`} aria-label={ariaLabel}>
             <button
                 type="button"
                 className="thumb-strip__arrow"

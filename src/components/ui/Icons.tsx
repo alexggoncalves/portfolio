@@ -51,6 +51,12 @@ export const MinimizeIcon = (props: IconProps) => (
     </StrokeIcon>
 );
 
+export const PlusIcon = (props: IconProps) => (
+    <StrokeIcon {...props}>
+        <path d="M5 12h14M12 5v14"></path>
+    </StrokeIcon>
+);
+
 export const CloseIcon = (props: IconProps) => (
     <StrokeIcon {...props}>
         <path d="M18 6 6 18M6 6l12 12" />

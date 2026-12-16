@@ -3,7 +3,7 @@ import "./Header.scss"
 import { NavLink } from "react-router";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 
-import useUIStore from "../../stores/UIStore";
+import useUIStore from "../../stores/projectViewerStore";
 
 import { MenuIcon, CloseIcon, Logo, ArrowUpRightIcon, GithubIcon, LinkedInIcon, DownloadIcon } from "../ui/Icons";
 import Window from "../ui/Window";
@@ -59,7 +59,6 @@ function Nav() {
             </PageLink>
 
             <SplitButton
-                // label={currentLink.label}
                 label="Menu"
                 icon={<MenuIcon />}
                 ref={toggleRef}

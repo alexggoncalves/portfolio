@@ -1,27 +1,23 @@
 import { type Project } from "../../../../data/content";
 
 import ProjectDescription from "./ProjectDescription";
-import ProjectTags from "./ProjectTags";
 import { GithubIcon, PreviewIcon, TeamIcon, ToolsIcon } from "../../../ui/Icons";
-import { ExternalLink, PanelToggle } from "../../../ui/Buttons";
-import type { Panel } from "./ProjectInfoWindows";
+import { ExternalLink, PanelToggle} from "../../../ui/Buttons";
+import type { Panel } from "./ProjectWindows";
 
-type ProjectInfoProps = {
+type ProjectDetailsProps = {
     project: Project;
     panel?: Panel;
     onTogglePanel?: (panel: "tools" | "team") => void;
 }
 
-function ProjectInfo({ project, panel, onTogglePanel }: ProjectInfoProps) {
+function ProjectDetails({ project, panel, onTogglePanel }: ProjectDetailsProps) {
     if (!project) return;
     return (
         <>
-            <ProjectTags tagIds={project.tags} />
-            <p className="project-info__title">{project.title}</p>
-            <p className="project-info__subtitle">{project.subtitle}</p>
             <ProjectDescription description={project.description} />
 
-            <div className="project-info__actions">
+            <div className="project-details__actions">
                 {onTogglePanel &&
                     <div>
                         <PanelToggle
@@ -61,4 +57,4 @@ function ProjectInfo({ project, panel, onTogglePanel }: ProjectInfoProps) {
     );
 }
 
-export default ProjectInfo;
+export default ProjectDetails;

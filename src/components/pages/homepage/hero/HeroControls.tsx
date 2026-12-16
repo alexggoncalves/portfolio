@@ -8,7 +8,7 @@ const HeroControls = () => {
         <div className={"scene-control-buttons"}>
             <button
                 type="button"
-                className={`button--glass`}
+                className={`button--glass glass`}
                 onClick={() => setView('Camera')}
             >
                 <CameraIcon />
@@ -16,7 +16,7 @@ const HeroControls = () => {
 
             <button
                 type="button"
-                className={`button--glass`}
+                className={`button--glass glass`}
                 onClick={() => setView('Music')}
             >
                 <VinylIcon />

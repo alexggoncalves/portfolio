@@ -1,9 +1,9 @@
 import { Fragment } from "react/jsx-runtime";
 import { getPersonById, type TeamMember } from "../../../../data/content";
-import TeamMemberInfo from "./TeamMemberInfo";
+import TeamMemberCard from "./TeamMemberCard";
 
 
-function ProjectTeam({ team }: { team: TeamMember[] | undefined }) {
+function ProjectTeamWindow({ team }: { team: TeamMember[] | undefined }) {
     if (team)
         return (
             <>
@@ -20,14 +20,14 @@ function ProjectTeam({ team }: { team: TeamMember[] | undefined }) {
                                     key={i}
                                     className="team-member"
                                 >
-                                    <TeamMemberInfo person={person} roles={teamMember.roles} />
+                                    <TeamMemberCard person={person} roles={teamMember.roles} />
                                 </a>
                                 :
                                 <div key={i} className="team-member">
-                                    <TeamMemberInfo person={person} roles={teamMember.roles} />
+                                    <TeamMemberCard person={person} roles={teamMember.roles} />
                                 </div>
                             }
-                            {!isLast && <span className="list-separator" aria-hidden={true} />}
+                            {!isLast && <div className="list-separator" aria-hidden={true} />}
                         </Fragment>
                     })}
                 </div>
@@ -35,4 +35,4 @@ function ProjectTeam({ team }: { team: TeamMember[] | undefined }) {
         );
 }
 
-export default ProjectTeam;
+export default ProjectTeamWindow;

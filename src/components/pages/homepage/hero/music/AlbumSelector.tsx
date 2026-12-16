@@ -16,7 +16,7 @@ const AlbumSelector = () => {
             <div className="selected-album-stack">
                 {albums.map((a, i) => {
                     const active = albumIndex === i && !albumBusy;
-                    return <div className={`selected-album ${active ? "selected-album--active" : ""}`} inert={!active}>
+                    return <div className={`selected-album glass ${active ? "selected-album--active" : ""}`} inert={!active}>
                         <div className="selected-album__details">
                             <div className="selected-album__title">{a.title}</div>
                             <div className="selected-album__artist">{a.artist}</div>
@@ -34,7 +34,7 @@ const AlbumSelector = () => {
 
             {/* Album strip */}
             <ThumbnailStrip
-                className="album-strip"
+                className="album-strip glass"
                 ariaLabel="Albums"
                 itemNoun="album"
                 items={albums}

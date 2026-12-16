@@ -9,7 +9,7 @@ type Props = {
 function MediaLabel({ index, total, title }: Props) {
     return (
         <div
-            className="media-label"
+            className="media-label glass"
             aria-live="polite"
             aria-atomic="true"
         >
