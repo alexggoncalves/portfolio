@@ -2,7 +2,7 @@ import { Canvas } from "@react-three/fiber";
 import { PawIcon } from "../../../ui/Icons";
 import Window from "../../../ui/Window";
 import { Suspense } from "react";
-import { CameraControls, Environment, MeshPortalMaterial, PerspectiveCamera, PresentationControls, RenderTexture } from "@react-three/drei";
+import { Environment, PerspectiveCamera, PresentationControls, RenderTexture } from "@react-three/drei";
 import Cat from "./Cat";
 
 const SCREEN_W = 0.9
